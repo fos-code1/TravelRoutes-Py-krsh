@@ -1,0 +1,229 @@
+/* Общие стили для страниц авторизации (Login / Register)
+   Стилистика согласована с Feed: карточки, мягкие тени, зелёный акцент */
+.header {
+  width: 100%;
+  background: #ffebeb;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  min-width: 1500px; 
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ключ: h1 слева/center иначе, nav справа */
+  position: relative;              /* чтобы центрировать h1 через absolute */
+}
+
+.container h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  margin-left: auto; 
+  flex-wrap: nowrap; 
+}
+
+nav .separator {
+  padding: 0.3rem;
+  margin: 0 0.5rem; /* отступ слева и справа от символа | */
+  color: #4caf50;  /* можно сделать в том же цвете */
+  user-select: none; /* чтобы нельзя было выделить символ */
+}
+
+nav a, nav button {
+  text-decoration: none;
+  color: #4caf50;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  flex-shrink: 0; 
+}
+
+nav a:hover, nav button:hover {
+  background: #4caf50;
+  color: #fff;
+}
+
+nav a.auth-link {
+  padding: 0.4rem 0; 
+}
+
+nav a.auth-link:hover {
+  opacity: 0.8;
+}
+
+h1 a {
+  font-family: 'Lobster', cursive;
+  font-size: 2.4rem;
+  color: #4caf50;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Контейнер страницы */
+.auth-page {
+  min-height: 100vh;           /* растянуть по высоте экрана */
+  width: 100%;                 /* растянуть по ширине */
+  background: #f0fdf0;         /* фон страницы */
+  display: flex;               /* flex для центрирования карточки */
+  justify-content: center;     /* центрирование по горизонтали */
+  align-items: center;         /* центрирование по вертикали */
+  font-family: "Segoe UI", Roboto, sans-serif;
+  padding: 2rem;               /* внутренние отступы */
+  
+}
+
+/* Карточка формы (логин/регистрация) */
+.auth-card {
+  width: 100%;                /* карточка занимает всю доступную ширину */
+  max-width: 420px;           /* но не больше 420px */
+  background: #ffebeb;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  font-family: 'Lobster';
+  
+}
+
+/* Заголовок */
+.auth-title {
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+  font-size: 1.6rem;
+  color: #222;
+  
+}
+
+/* Группа поля */
+.auth-form-group {
+  margin-bottom: 1.2rem;
+}
+
+.auth-form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.auth-form-group input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form-group input:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* Кнопка */
+.auth-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: #4caf50;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.auth-btn:hover {
+  background: #43a047;
+}
+
+.auth-btn:active {
+  transform: translateY(1px);
+}
+
+.auth-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Текст под формой (ссылки) */
+.auth-footer {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.auth-footer a {
+  color: #4caf50;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Ошибки */
+.auth-error {
+  margin-bottom: 1rem;
+  padding: 0.7rem;
+  background: #fdecea;
+  color: #d32f2f;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Успешные сообщения */
+.auth-success {
+  margin-bottom: 1rem;
+  padding: 0.7rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.error {
+  color: black;
+  margin-left: 0.1rem;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 2.5rem; /* оставляем место для глазика */
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.2rem;
+}
